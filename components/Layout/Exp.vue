@@ -59,39 +59,43 @@ onMounted(() => {
         <div
           v-for="(exp, index) in experiences"
           :key="index"
-          class="relative flex w-full flex-col pb-24 pl-20 pt-0 md:flex-row md:py-5 md:pl-0"
+          class="relative w-full pb-24 pl-20 pt-0 md:py-5 md:pl-0"
         >
-          <div class="absolute left-[12px] top-[30px] flex size-10 items-center justify-center overflow-hidden rounded-full bg-bgc md:left-[205px] md:top-[10px]">
-            <img
-              :src="exp.icon"
-              :alt="`${exp.companyName} ${uiContent.companyLogo}`"
-              :class="[index === 0 || index === 3 ? 'size-[80%]' :'size-full']"
-            />
-          </div>
-          <p data-fade="left" class="text-body-3 w-[154px] leading-snug md:mr-30 md:w-44 md:text-right">
-            <span
-              v-for="(line, lineIndex) in exp.dateLines"
-              :key="line.text"
-              class="block whitespace-nowrap"
-              :class="lineIndex === 1 && 'mt-1 text-bgc/55'"
-            >
-              <span v-if="line.year" class="exp-date-zh">
-                <span>{{ line.year }}</span>
-                <span>年</span>
-                <span>{{ line.month }}</span>
-                <span>月</span>
-              </span>
-              <template v-else>{{ line.text }}</template>
-            </span>
-          </p>
-          <div data-fade="right" class="flex w-full flex-col pt-8 md:w-[calc(100%-296px)]">
-            <p class="text-body-2">
-              {{ exp.title }}
-            </p>
-            <p class="text-body-3 mt-3 w-fit bg-bgc/80 px-2 py-1 font-extra-bold text-black">
+          <div class="flex flex-col md:flex-row md:items-center">
+            <div class="relative w-[154px] self-start md:mr-30 md:w-44 md:self-center">
+              <p data-fade="left" class="text-body-3 leading-snug md:text-right">
+                <span
+                  v-for="(line, lineIndex) in exp.dateLines"
+                  :key="line.text"
+                  class="block whitespace-nowrap"
+                  :class="lineIndex === 1 && 'mt-1 text-bgc/55'"
+                >
+                  <span v-if="line.year" class="exp-date-zh">
+                    <span>{{ line.year }}</span>
+                    <span>年</span>
+                    <span>{{ line.month }}</span>
+                    <span>月</span>
+                  </span>
+                  <template v-else>{{ line.text }}</template>
+                </span>
+              </p>
+              <div class="absolute left-[-68px] top-1/2 flex size-10 -translate-y-1/2 items-center justify-center overflow-hidden rounded-full bg-bgc md:left-[205px]">
+                <img
+                  :src="exp.icon"
+                  :alt="`${exp.companyName} ${uiContent.companyLogo}`"
+                  :class="[index === 0 || index === 3 ? 'size-[80%]' :'size-full']"
+                />
+              </div>
+            </div>
+            <p class="text-body-3 mt-3 w-fit bg-bgc/80 px-2 py-1 font-extra-bold text-black md:mt-0">
               {{ exp.companyName }}
             </p>
-            <ul class="text-body-3 mt-5 list-outside list-disc break-words md:ml-5">
+          </div>
+          <div data-fade="right" class="flex w-full flex-col md:ml-[296px] md:w-[calc(100%-296px)]">
+            <p class="text-body-2 mt-3">
+              {{ exp.title }}
+            </p>
+            <ul class="text-body-3 mt-4 list-outside list-disc break-words pl-5 md:ml-5 md:pl-0">
               <li v-for="(point, index) in exp.points" :key="index">
                 {{ point }}
               </li>
@@ -106,9 +110,9 @@ onMounted(() => {
 <style scoped>
 .exp-date-zh {
   display: grid;
-  width: max-content;
   grid-template-columns: 4ch auto 2ch auto;
   column-gap: 0.3em;
+  width: max-content;
   font-variant-numeric: tabular-nums;
 }
 
