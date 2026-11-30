@@ -17,7 +17,7 @@ const SCENE_THEMES = [
   },
   {
     id: 'intro',
-    bg: [0, 0, 100, 0.8],
+    bg: [0, 0, 72, 1],
     fill: [0, 0, 53, 1],
     stroke: [0, 0, 40, 1],
     strokeWeight: 0.5,
@@ -28,7 +28,7 @@ const SCENE_THEMES = [
   },
   {
     id: 'work',
-    bg: [0, 0, 100, 0.8],
+    bg: [0, 0, 72, 1],
     fill: [0, 0, 0, 1],
     stroke: [0, 0, 30, 1],
     strokeWeight: 0.5,
