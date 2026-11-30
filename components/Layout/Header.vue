@@ -1,15 +1,15 @@
 <script setup>
-import siteContent from '~/locales/site.json'
-
 const { $lenis, $gsap, $ScrollTrigger } = useNuxtApp()
+const { content: siteContent, locale, setLocale } = useSiteI18n()
 const headerRef = ref(null)
 const isMenuOpen = ref(false)
 let headerTrigger = null
 let introTimeline = null
 let mm = null
 
-const headerContent = siteContent.header
-const navItems = headerContent.nav
+const headerContent = computed(() => siteContent.value.header)
+const navItems = computed(() => headerContent.value.nav)
+const uiContent = computed(() => siteContent.value.ui)
 const HEADER_BREAKPOINTS = [
   ['(max-width: 767px)', 'calc(100vw - 24px)', 0],
   ['(min-width: 768px)', '640px', 12]
@@ -75,6 +75,14 @@ function scrollTo (id) {
 
 function toggleMenu () {
   isMenuOpen.value = !isMenuOpen.value
+}
+
+function toggleLocale () {
+  setLocale(locale.value === 'en' ? 'zh-TW' : 'en')
+  isMenuOpen.value = false
+  nextTick(() => {
+    $ScrollTrigger.refresh()
+  })
 }
 
 function handleResize () {
@@ -147,48 +155,64 @@ onBeforeUnmount(() => {
           </template>
         </nav>
       </transition>
-      <nav
-        class="hidden items-center gap-5 sm:gap-15 md:flex"
-      >
-        <template v-for="item in navItems" :key="item.target">
-          <CommonButtonBox
-            :label="item.label"
-            :title="item.label"
-            class="cursor-pointer py-2 transition duration-200 hover:text-white/40"
-            @click="scrollTo(item.target)"
-          >
-          </CommonButtonBox>
-        </template>
-      </nav>
-      <button
-        type="button"
-        :aria-label="headerContent.menuToggleLabel"
-        class="relative z-[102] flex h-12 w-12 items-center justify-center md:hidden"
-        @click="toggleMenu"
-      >
-        <span
-          class="ease-out relative block h-5 w-7 transition-transform duration-300"
-          :class="isMenuOpen ? 'rotate-90' : 'rotate-0'"
+      <div class="flex items-center gap-1 md:gap-5" :class="locale === 'zh-TW' && 'nav-zh'">
+        <nav
+          class="hidden items-center gap-5 sm:gap-15 md:flex"
+        >
+          <template v-for="item in navItems" :key="item.target">
+            <CommonButtonBox
+              :label="item.label"
+              :title="item.label"
+              class="cursor-pointer py-2 transition duration-200 hover:text-white/40"
+              @click="scrollTo(item.target)"
+            >
+            </CommonButtonBox>
+          </template>
+        </nav>
+        <button
+          type="button"
+          class="relative z-[102] min-w-10 px-2 py-2 text-center transition duration-200"
+          :class="isMenuOpen ? 'text-black hover:text-black/40' : 'text-white hover:text-white/40'"
+          :aria-label="`${uiContent.switchLanguage}: ${locale === 'en' ? uiContent.traditionalChinese : uiContent.english}`"
+          :title="locale === 'en' ? uiContent.traditionalChinese : uiContent.english"
+          @click="toggleLocale"
+        >
+          {{ locale === 'en' ? '中' : 'EN' }}
+        </button>
+        <button
+          type="button"
+          :aria-label="headerContent.menuToggleLabel"
+          class="relative z-[102] flex h-12 w-12 items-center justify-center md:hidden"
+          @click="toggleMenu"
         >
           <span
-            class="ease-out absolute left-0 top-0 h-[2px] w-7 transition-all duration-300"
-            :class="isMenuOpen ? 'top-1/2 -translate-y-1/2 rotate-45 bg-black' : 'bg-white'"
-          />
-          <span
-            class="ease-out absolute left-0 top-1/2 h-[2px] w-7 -translate-y-1/2 transition-all duration-300"
-            :class="isMenuOpen ? 'bg-black opacity-0' : 'bg-white opacity-100'"
-          />
-          <span
-            class="ease-out absolute bottom-0 left-0 h-[2px] w-7 transition-all duration-300"
-            :class="isMenuOpen ? 'bottom-1/2 translate-y-1/2 -rotate-45 bg-black' : 'bg-white'"
-          />
-        </span>
-      </button>
+            class="ease-out relative block h-5 w-7 transition-transform duration-300"
+            :class="isMenuOpen ? 'rotate-90' : 'rotate-0'"
+          >
+            <span
+              class="ease-out absolute left-0 top-0 h-[2px] w-7 transition-all duration-300"
+              :class="isMenuOpen ? 'top-1/2 -translate-y-1/2 rotate-45 bg-black' : 'bg-white'"
+            />
+            <span
+              class="ease-out absolute left-0 top-1/2 h-[2px] w-7 -translate-y-1/2 transition-all duration-300"
+              :class="isMenuOpen ? 'bg-black opacity-0' : 'bg-white opacity-100'"
+            />
+            <span
+              class="ease-out absolute bottom-0 left-0 h-[2px] w-7 transition-all duration-300"
+              :class="isMenuOpen ? 'bottom-1/2 translate-y-1/2 -rotate-45 bg-black' : 'bg-white'"
+            />
+          </span>
+        </button>
+      </div>
     </div>
   </header>
 </template>
 
 <style scoped>
+.nav-zh {
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
 .site-header {
   --header-cut: 0;
 

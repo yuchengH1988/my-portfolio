@@ -1,6 +1,4 @@
 <script setup>
-import siteContent from '~/locales/site.json'
-
 const getImageUrl = async (path) => {
   try {
     return await useAsset(`company/${path}`)
@@ -10,13 +8,30 @@ const getImageUrl = async (path) => {
   }
 }
 
-const experienceContent = siteContent.experience
-const experiences = ref(await Promise.all(
-  experienceContent.items.map(async item => ({
-    ...item,
-    icon: await getImageUrl(item.icon)
-  }))
-))
+const { content: siteContent } = useSiteI18n()
+const experienceContent = computed(() => siteContent.value.experience)
+const uiContent = computed(() => siteContent.value.ui)
+const iconEntries = await Promise.all(
+  experienceContent.value.items.map(async item => [item.icon, await getImageUrl(item.icon)])
+)
+const iconUrls = Object.fromEntries(iconEntries)
+const parseDateLine = (value) => {
+  const matched = String(value).match(/^(\d+)\s*年\s*(\d+)\s*月$/)
+  if (!matched) { return { text: value } }
+  return { text: value, year: matched[1], month: matched[2] }
+}
+
+const splitDate = (date) => {
+  const [start, end = ''] = String(date).split(/\s*[–—－-]\s*/)
+  const lines = [end, start].filter(Boolean).map(parseDateLine)
+  return { dateLines: lines }
+}
+
+const experiences = computed(() => experienceContent.value.items.map(item => ({
+  ...item,
+  icon: iconUrls[item.icon] || '',
+  ...splitDate(item.date)
+})))
 const { $ScrollTrigger } = useNuxtApp()
 
 onMounted(() => {
@@ -49,14 +64,27 @@ onMounted(() => {
           <div class="absolute left-[12px] top-[30px] flex size-10 items-center justify-center overflow-hidden rounded-full bg-bgc md:left-[205px] md:top-[10px]">
             <img
               :src="exp.icon"
-              :alt="`${exp.companyName} logo`"
+              :alt="`${exp.companyName} ${uiContent.companyLogo}`"
               :class="[index === 0 || index === 3 ? 'size-[80%]' :'size-full']"
             />
           </div>
-          <p data-fade="left" class="text-body-3 w-[154px] md:mr-30 md:w-40 md:text-right">
-            {{ exp.date }}
+          <p data-fade="left" class="text-body-3 w-[154px] leading-snug md:mr-30 md:w-44 md:text-right">
+            <span
+              v-for="(line, lineIndex) in exp.dateLines"
+              :key="line.text"
+              class="block whitespace-nowrap"
+              :class="lineIndex === 1 && 'mt-1 text-bgc/55'"
+            >
+              <span v-if="line.year" class="exp-date-zh">
+                <span>{{ line.year }}</span>
+                <span>年</span>
+                <span>{{ line.month }}</span>
+                <span>月</span>
+              </span>
+              <template v-else>{{ line.text }}</template>
+            </span>
           </p>
-          <div data-fade="right" class="flex w-full flex-col pt-8 md:w-[calc(100%-280px)]">
+          <div data-fade="right" class="flex w-full flex-col pt-8 md:w-[calc(100%-296px)]">
             <p class="text-body-2">
               {{ exp.title }}
             </p>
@@ -76,6 +104,24 @@ onMounted(() => {
 </template>
 
 <style scoped>
+.exp-date-zh {
+  display: grid;
+  width: max-content;
+  grid-template-columns: 4ch auto 2ch auto;
+  column-gap: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-date-zh > span:nth-child(odd) {
+  text-align: right;
+}
+
+@media (min-width: 768px) {
+  .exp-date-zh {
+    margin-left: auto;
+  }
+}
+
 .exp-timeline-axis {
   transform-origin: center center;
   transform-style: preserve-3d;

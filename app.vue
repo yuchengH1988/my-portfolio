@@ -4,6 +4,13 @@ import { useAllStore } from '@/store/all'
 const allStore = useAllStore()
 const { windowWidth } = toRefs(allStore)
 const { setIsCursor } = allStore
+const { locale, initializeLocale } = useSiteI18n()
+
+useHead(() => ({
+  htmlAttrs: {
+    lang: locale.value
+  }
+}))
 
 let coarsePointerMediaQuery = null
 
@@ -31,6 +38,7 @@ function handleResize () {
 }
 
 onMounted(() => {
+  initializeLocale()
   handleResize()
 
   coarsePointerMediaQuery = window.matchMedia('(any-pointer: coarse)')

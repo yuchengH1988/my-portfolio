@@ -1,8 +1,7 @@
 <script setup>
-import siteContent from '~/locales/site.json'
-
-const contactContent = siteContent.contact
-const links = ref(contactContent.links)
+const { content: siteContent } = useSiteI18n()
+const contactContent = computed(() => siteContent.value.contact)
+const links = computed(() => contactContent.value.links)
 </script>
 
 <template>

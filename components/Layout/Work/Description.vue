@@ -1,13 +1,19 @@
 <script setup>
-import siteContent from '~/locales/site.json'
-
 const { $gsap } = useNuxtApp()
+const { content: siteContent, locale } = useSiteI18n()
 const sectionRef = ref(null)
 const workWordEls = ref([])
 let workTextTween = null
 
-const workText = siteContent.work.description
-const workWords = workText.split(' ')
+const workWords = computed(() => {
+  const text = siteContent.value.work.description.trim()
+  if (locale.value !== 'zh-TW') { return text.split(/\s+/).filter(Boolean) }
+
+  return text
+    .split(/(?<=[。！？])\s*/)
+    .map(part => part.trim())
+    .filter(Boolean)
+})
 
 onMounted(() => {
   if (!sectionRef.value || !workWordEls.value.length) { return }
@@ -68,7 +74,8 @@ onBeforeUnmount(() => {
         v-for="(word, wordIndex) in workWords"
         :key="`${word}-${wordIndex}`"
         :ref="el => { if (el) workWordEls.push(el) }"
-        class="mr-[0.25em] inline-block sm:will-change-transform"
+        class="inline-block sm:will-change-transform"
+        :class="locale === 'zh-TW' ? 'mr-[0.15em]' : 'mr-[0.25em]'"
       >
         {{ word }}
       </span>

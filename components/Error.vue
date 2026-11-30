@@ -1,11 +1,10 @@
 <script setup>
-import siteContent from '~/locales/site.json'
-
 const props = defineProps({
   error: Object
 })
 const { error } = toRefs(props)
-const errorContent = siteContent.error
+const { content: siteContent } = useSiteI18n()
+const errorContent = computed(() => siteContent.value.error)
 </script>
 
 <template>

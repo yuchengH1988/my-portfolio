@@ -1,6 +1,4 @@
 <script setup>
-import siteContent from '~/locales/site.json'
-
 const props = defineProps({
   src: {
     type: String,
@@ -27,7 +25,8 @@ const props = defineProps({
 const imageUrl = ref(null)
 const isLoading = ref(true)
 const hasError = ref(false)
-const uiContent = siteContent.ui
+const { content: siteContent } = useSiteI18n()
+const uiContent = computed(() => siteContent.value.ui)
 
 onMounted(async () => {
   try {
@@ -63,4 +62,4 @@ onMounted(async () => {
       @error="hasError = true"
     />
   </div>
-</template> 
+</template>

@@ -1,11 +1,10 @@
 <script setup>
-import siteContent from '~/locales/site.json'
-
 const { $gsap } = useNuxtApp()
+const { content: siteContent } = useSiteI18n()
 const p5Background = inject('p5Background', null)
 const wordsRef = ref(null)
 const nameRef = ref(null)
-const homeContent = siteContent.home
+const homeContent = computed(() => siteContent.value.home)
 const heroLetters = 'PORTFOLIO'.split('')
 
 onMounted(() => {

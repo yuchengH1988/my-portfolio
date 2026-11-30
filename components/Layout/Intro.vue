@@ -1,8 +1,8 @@
 <script setup>
 import { useAllStore } from '~/store/all'
-import siteContent from '~/locales/site.json'
 
 const { $gsap } = useNuxtApp()
+const { content: siteContent, locale } = useSiteI18n()
 const { isCursor } = storeToRefs(useAllStore())
 const rightInfoRef = ref(null)
 const leftInfoRef = ref(null)
@@ -11,11 +11,62 @@ const introRadiusTween = null
 let introTextTween = null
 let mm = null
 
-const introContent = siteContent.intro
-const introText = introContent.body
-const introWords = introText.split(' ').map(word => word.split(''))
+const isZh = computed(() => locale.value === 'zh-TW')
+const introContent = computed(() => siteContent.value.intro)
 
-onMounted(() => {
+const CJK_CHAR = /[\u3400-\u9FFF\uF900-\uFAFF]/
+const CJK_PUNCT = /^[，。、；：！？「」『』（）()《》〈〉【】…—～·]$/
+
+const tokenize = (text, chinese) => {
+  if (!chinese) {
+    return text.split(/\s+/).filter(Boolean).map(word => ({
+      chars: [...word],
+      keep: true
+    }))
+  }
+
+  const tokens = []
+  let latin = ''
+  const pushLatin = () => {
+    if (!latin) { return }
+    tokens.push({ chars: [...latin], keep: true })
+    latin = ''
+  }
+
+  for (const char of text) {
+    if (/\s/.test(char)) {
+      pushLatin()
+      if (chinese) { tokens.push({ chars: [' '], space: true }) }
+      continue
+    }
+    if (CJK_PUNCT.test(char) && tokens.length) {
+      pushLatin()
+      tokens[tokens.length - 1].chars.push(char)
+      continue
+    }
+    if (CJK_CHAR.test(char)) {
+      pushLatin()
+      tokens.push({ chars: [char], keep: false })
+      continue
+    }
+    latin += char
+  }
+  pushLatin()
+  return tokens
+}
+
+const introParagraphs = computed(() =>
+  introContent.value.body
+    .split(/\n+/)
+    .map(paragraph => paragraph.trim())
+    .filter(Boolean)
+    .map(paragraph => tokenize(paragraph, isZh.value))
+)
+
+const bindIntroText = async () => {
+  mm?.revert()
+  mm = null
+  await nextTick()
   if (!rightInfoRef.value || !introTextChars.value.length) { return }
 
   mm = $gsap.matchMedia()
@@ -71,6 +122,14 @@ onMounted(() => {
       introTextTween = null
     }
   })
+}
+
+onMounted(() => {
+  bindIntroText()
+})
+
+watch(locale, () => {
+  bindIntroText()
 })
 
 onBeforeUpdate(() => {
@@ -85,7 +144,7 @@ onBeforeUnmount(() => {
   introTextTween?.kill()
 })
 
-const skills = ref(introContent.skills)
+const skills = computed(() => introContent.value.skills)
 </script>
 
 <template>
@@ -98,24 +157,31 @@ const skills = ref(introContent.skills)
         <h2 class="intro-title my-5 font-display uppercase text-white">
           {{ introContent.title }}
         </h2>
-        <p class="text-body-2 text-black lg:w-4/5">
-          <span
-            v-for="(word, wordIndex) in introWords"
-            :key="`${word.join('')}-${wordIndex}`"
-            class="mr-[0.25em] inline-flex overflow-hidden align-top"
+        <div class="text-body-2 text-black lg:w-4/5" :class="isZh && 'intro-body-zh'">
+          <p
+            v-for="(tokens, paragraphIndex) in introParagraphs"
+            :key="paragraphIndex"
+            class="intro-paragraph"
           >
             <span
-              v-for="(char, charIndex) in word"
-              :key="`${char}-${wordIndex}-${charIndex}`"
-              class="inline-block overflow-hidden"
+              v-for="(token, tokenIndex) in tokens"
+              :key="`${paragraphIndex}-${tokenIndex}`"
+              class="align-bottom"
+              :class="token.space ? 'inline' : ['inline-flex overflow-hidden', !isZh && token.keep && 'mr-[0.25em]']"
             >
               <span
-                :ref="el => { if (el) introTextChars.push(el) }"
-                class="inline-block will-change-transform"
-              >{{ char }}</span>
+                v-for="(char, charIndex) in token.chars"
+                :key="`${char}-${paragraphIndex}-${tokenIndex}-${charIndex}`"
+                class="inline-block overflow-hidden"
+              >
+                <span
+                  :ref="el => { if (el) introTextChars.push(el) }"
+                  class="inline-block will-change-transform"
+                >{{ char }}</span>
+              </span>
             </span>
-          </span>
-        </p>
+          </p>
+        </div>
       </div>
       <div
         class="overflow-y-auto overflow-x-hidden pb-20 pl-5 pt-0 lg:pb-40 lg:pl-10 lg:pt-30"
@@ -169,5 +235,29 @@ const skills = ref(introContent.skills)
   .intro-title {
     font-size: 44px;
   }
+}
+
+.intro-body-zh {
+  font-family: 'Noto Sans TC', sans-serif;
+  line-break: strict;
+}
+
+.intro-body-zh .intro-paragraph {
+  line-height: 0;
+}
+
+.intro-body-zh .intro-paragraph > span {
+  display: inline-block;
+  height: 1.8em;
+  line-height: 1.8;
+  vertical-align: top;
+}
+
+.intro-paragraph + .intro-paragraph {
+  margin-top: 1em;
+}
+
+.intro-body-zh .intro-paragraph + .intro-paragraph {
+  margin-top: 1.8em;
 }
 </style>

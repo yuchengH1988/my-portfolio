@@ -27,6 +27,7 @@ const emit = defineEmits(['update:modelValue'])
 
 const { modelValue, project, initialIndex } = toRefs(props)
 const { $lenis } = useNuxtApp()
+const { content: siteContent } = useSiteI18n()
 const modules = [A11y, EffectFade, Navigation, Pagination]
 const isInfoOpen = ref(false)
 let lastBodyOverflow = ''
@@ -36,6 +37,7 @@ const detail = computed(() => project.value?.detail || {})
 const detailTitle = computed(() => detail.value.title || project.value?.titleParts?.main || project.value?.title || '')
 const detailBody = computed(() => detail.value.body || [])
 const detailCredits = computed(() => detail.value.credits || [])
+const uiContent = computed(() => siteContent.value.ui)
 const shouldShowInfo = computed(() =>
   Boolean(detailTitle.value || detailBody.value.length || detailCredits.value.length || project.value?.highlight?.length || project.value?.tags?.length)
 )
@@ -103,12 +105,12 @@ onBeforeUnmount(() => {
         class="fixed inset-0 z-[3000] flex items-center justify-center bg-black/[0.96] px-4 py-6 text-white lg:px-8"
         role="dialog"
         aria-modal="true"
-        :aria-label="`${detailTitle} project details`"
+        :aria-label="`${uiContent.projectDetails}: ${detailTitle}`"
       >
         <button
           type="button"
           class="absolute inset-0 cursor-default"
-          aria-label="Close project modal"
+          :aria-label="uiContent.closeProjectModal"
           @click="handleCloseClick"
         ></button>
 
@@ -120,7 +122,7 @@ onBeforeUnmount(() => {
               target="_blank"
               rel="noopener noreferrer"
               class="flex size-10 items-center justify-center text-white/80 transition-colors duration-300 hover:text-white"
-              :aria-label="`Open ${detailTitle} website`"
+              :aria-label="`${uiContent.openProjectWebsite}: ${detailTitle}`"
             >
               <AtomIcon name="external-link" class="size-5" />
             </a>
@@ -129,7 +131,7 @@ onBeforeUnmount(() => {
               type="button"
               class="flex size-10 items-center justify-center text-white/80 transition-colors duration-300 hover:text-white"
               :aria-pressed="isInfoOpen"
-              aria-label="Toggle project information"
+              :aria-label="uiContent.toggleProjectInfo"
               @click="toggleInfo"
             >
               <AtomIcon name="info" class="size-5" />
@@ -137,7 +139,7 @@ onBeforeUnmount(() => {
             <button
               type="button"
               class="flex size-10 items-center justify-center text-white/80 transition-colors duration-300 hover:text-white"
-              aria-label="Close project modal"
+              :aria-label="uiContent.closeProjectModal"
               @click="handleCloseClick"
             >
               <AtomIcon name="x" class="size-5" />

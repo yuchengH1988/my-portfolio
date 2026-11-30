@@ -1,10 +1,11 @@
 <script setup>
 import { useAllStore } from '~/store/all'
-import siteContent from '~/locales/site.json'
 
 const AUTOPLAY_DELAY = 2800
 const MOBILE_PROJECT_LIMIT = 4
 const { isCursor } = storeToRefs(useAllStore())
+const { content: siteContent } = useSiteI18n()
+const uiContent = computed(() => siteContent.value.ui)
 
 const imageModules = import.meta.glob('../../assets/images/*.{webp,jpg,jpeg,png}', {
   eager: true,
@@ -28,7 +29,7 @@ const autoplayTimers = new Map()
 let observer = null
 
 const splitTitle = (title) => {
-  const match = String(title).match(/^(.*?)\s*\((.*)\)\s*$/)
+  const match = String(title).match(/^(.*?)\s*[（(](.*)[）)]\s*$/)
   if (!match) { return { main: title, aside: '' } }
   return { main: match[1].trim(), aside: match[2].trim() }
 }
@@ -46,7 +47,7 @@ const normalizeImages = (item) => {
 }
 
 const selectedData = computed(() =>
-  siteContent.work.projects.map(item => ({
+  siteContent.value.work.projects.map(item => ({
     ...item,
     titleParts: splitTitle(item.title),
     images: normalizeImages(item),
@@ -220,7 +221,7 @@ onBeforeUnmount(() => {
           <div
             v-if="item.tags.length"
             class="mt-4 flex flex-wrap gap-2"
-            aria-label="Project skills"
+            :aria-label="uiContent.projectSkills"
           >
             <span
               v-for="tag in item.tags"
@@ -237,7 +238,7 @@ onBeforeUnmount(() => {
         :data-project-index="idx"
         type="button"
         class="project-media relative col-span-12 mx-auto aspect-[4/3] w-full max-w-[300px] overflow-hidden rounded-lg lg:col-span-3"
-        :aria-label="`Open ${item.titleParts.main} project images`"
+        :aria-label="`${uiContent.openProjectImages}: ${item.titleParts.main}`"
         @click="openProjectModal(idx)"
       >
         <div class="absolute inset-0 size-full">
@@ -282,7 +283,7 @@ onBeforeUnmount(() => {
         class="text-body-2 rounded-full border border-bgc bg-bgc px-6 py-2 text-black transition-colors duration-300 hover:bg-bgc/80"
         @click="isMobileProjectsExpanded = true"
       >
-        More
+        {{ uiContent.moreProjects }}
       </button>
     </div>
     <WorkProjectModal

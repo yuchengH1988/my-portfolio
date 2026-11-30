@@ -1,8 +1,7 @@
 <script setup>
-import siteContent from '~/locales/site.json'
-
 const { $gsap } = useNuxtApp()
-const workContent = siteContent.work
+const { content: siteContent } = useSiteI18n()
+const workContent = computed(() => siteContent.value.work)
 const sectionRef = ref(null)
 const introRef = ref(null)
 const titleSpaceRef = ref(null)

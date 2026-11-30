@@ -1,0 +1,329 @@
+{
+  "seo": {
+    "title": "黃昱程個人作品集",
+    "titleMotion": {
+      "lead": "黃昱程",
+      "tail": "個人作品集",
+      "width": 3,
+      "gap": " "
+    },
+    "description": "黃昱程的作品集。前端為主的全端工程師，使用 Vue、Nuxt、React、TypeScript，也做互動網站和企業系統。"
+  },
+  "header": {
+    "brand": "CALVIN",
+    "menuToggleLabel": "開啟或關閉選單",
+    "nav": [
+      { "label": "簡介", "target": "intro" },
+      { "label": "作品", "target": "work" },
+      { "label": "聯絡", "target": "contact" }
+    ]
+  },
+  "home": {
+    "heroWords": ["打造", "解決", "上線"],
+    "heroSeparator": "．",
+    "name": "黃昱程 / CALVIN HUANG",
+    "role": "前端為主的全端工程師"
+  },
+  "intro": {
+    "eyebrow": "個人簡介",
+    "title": "Overview",
+    "body": "我是前端為主的全端工程師，有 5 年經驗。做過企業網站、產品平台、ERP 系統和互動網站。\n\n主要使用 Vue、Nuxt、React、TypeScript 和 Node.js，互動和視覺則使用 GSAP、Three.js。能理解構思架構複雜的專案，與團隊溝通協作，從產品規劃、技術架構，做到上線後的維護與調整。",
+    "skillsTitle": "技術能力",
+    "skills": [
+      {
+        "title": "前端開發",
+        "list": ["JavaScript", "TypeScript", "React", "Vue.js", "Nuxt", "Next.js", "Tailwind CSS"]
+      },
+      {
+        "title": "創意開發",
+        "list": ["GSAP", "Three.js", "p5.js", "SVG 動畫", "Canvas", "WebGL"]
+      },
+      {
+        "title": "後端 / CMS",
+        "list": ["Node.js", "Express.js", "WordPress", "REST APIs"]
+      },
+      {
+        "title": "資料庫 / 雲端",
+        "list": ["MongoDB", "MySQL", "Firebase", "Google Cloud Platform", "AWS"]
+      },
+      {
+        "title": "品質 / DevOps",
+        "list": ["Git", "Docker", "Nginx", "Jest", "無障礙（WCAG）", "效能調整", "OWASP ZAP"]
+      },
+      {
+        "title": "語言",
+        "list": ["中文，母語", "英文，可工作溝通"]
+      }
+    ]
+  },
+  "work": {
+    "title": "PROJECTS",
+    "summary": "產品、企業系統、創意前端和互動網站。",
+    "description": "過去 5 年，我完成 30 多個網站，從企業網站、ERP 到展覽形象站和互動體驗。不斷學習與成長。",
+    "projects": [
+      {
+        "title": "Pay La（一起記帳）",
+        "description": "以手機為主的一起記帳 App，使用 Next.js 和 Firebase，可以分帳和結算。",
+        "highlight": [
+          "Firebase 登入，Firestore 資料即時更新",
+          "分帳與餘額使用同一套計算規則",
+          "Next.js 靜態輸出，部署在 GitHub Pages"
+        ],
+        "tags": ["Next.js", "React", "TypeScript", "Firebase", "Tailwind CSS"],
+        "detail": {
+          "title": "Pay La",
+          "body": [
+            "<strong>Pay La</strong> 是以手機為主的一起記帳 Web App，用來記錄群組支出、分帳和結算。",
+            "可以建立群組、邀請成員，並用平均、指定金額或百分比分帳。也可以查看餘額、登記還款。登入和即時資料使用 Firebase Authentication 與 Cloud Firestore。",
+            "分帳和餘額的計算與畫面、Firebase 分開。已分帳的費用會保留紀錄；群組餘額由支出和結算計算，不另外維護一份容易不一致的數字。",
+            "使用 Next.js、React 和 TypeScript，支援繁體中文和英文，並以靜態輸出部署到自訂網域的 GitHub Pages。"
+          ],
+          "credits": [
+            { "label": "設計與開發", "name": "Calvin Huang" },
+            { "label": "技術", "name": "Next.js, React, TypeScript, Firebase, Tailwind CSS" }
+          ]
+        },
+        "images": [
+          { "desktop": "pay_la_1.jpg" },
+          { "desktop": "pay_la_2.jpg" },
+          { "desktop": "pay_la_3.jpg" },
+          { "desktop": "pay_la_4.jpg" }
+        ],
+        "alt": "Pay La 一起記帳的畫面",
+        "link": "https://pay-la.calvin-huang.com/"
+      },
+      {
+        "title": "企業 ERP 管理系統",
+        "description": "整合銷售、採購、庫存、交易和電子簽署的 ERP。",
+        "highlight": [
+          "銷售、採購、庫存和交易流程串在一起",
+          "後台元件和文件格式可重複使用",
+          "報價單 PDF，以及公開的電子簽署",
+          "依角色分開的後台入口"
+        ],
+        "tags": ["Nuxt", "Vue", "ERP", "eSign"],
+        "detail": {
+          "title": "企業 ERP 管理系統",
+          "body": [
+            "<strong>企業 ERP 管理系統</strong>是內部營運平台，包含報價、採購、庫存異動、交易紀錄和數位簽署。",
+            "DataTable、Modal、Selector、AutoForm 和 PDF 文件樣式由各模組共用。API 則收成可重複使用的 service composable，讓流程一致、之後也好維護。",
+            "報價和電子簽署是其中一塊。內部可產生公開連結，客戶以手寫簽名或 Email 驗證碼完成確認，後端再產生已簽署的 PDF 並存到雲端。",
+            "Admin、Business 和公開簽署頁分開。路由、選單和可執行的操作，依角色控制。"
+          ],
+          "credits": [
+            { "label": "我的角色", "name": "產品規劃、專案管理與全端開發" },
+            { "label": "設計支援", "name": "內部設計團隊" }
+          ]
+        },
+        "images": [
+          { "desktop": "erp_1.jpg" },
+          { "desktop": "erp_2.jpg" },
+          { "desktop": "erp_3.jpg" },
+          { "desktop": "erp_4.jpg" }
+        ],
+        "alt": "企業 ERP 管理系統的架構與流程"
+      },
+      {
+        "title": "再見一九八七（互動電影網站）",
+        "description": "使用 Nuxt、GSAP 和 p5.js 的電影互動宣傳網站。",
+        "highlight": [
+          "p5.js 生成的畫面和動畫",
+          "測驗結果可以下載成圖片和影片",
+          "以 GSAP 製作的橫向敘事"
+        ],
+        "tags": ["Nuxt", "GSAP", "p5.js"],
+        "detail": {
+          "title": "再見一九八七",
+          "body": [
+            "<strong>再見一九八七</strong>是為電影企劃製作的互動宣傳網站，把電影敘事和網頁動態放在同一個體驗裡。",
+            "內容包含橫向捲動、GSAP 轉場，以及 p5.js 生成的圖形和互動。",
+            "其中一個重點是互動測驗。完成後會產生個人化畫面，並可下載圖片和影片。"
+          ],
+          "credits": [
+            { "label": "工作室", "name": "Block Studio" },
+            { "label": "設計", "name": "Satoshi Huang" },
+            { "label": "前端開發", "name": "Calvin Huang" }
+          ]
+        },
+        "images": [
+          { "desktop": "byebye1987_1.jpg" },
+          { "desktop": "byebye1987_2.jpg" },
+          { "desktop": "byebye1987_3.jpg" },
+          { "desktop": "byebye1987_4.jpg" },
+          { "desktop": "byebye1987_5.jpg" }
+        ],
+        "alt": "再見一九八七互動電影網站的畫面",
+        "link": "https://untilwemeetagain1987.com/"
+      },
+      {
+        "title": "清法戰爭（互動敘事網站）",
+        "description": "為國立臺灣歷史博物館製作的歷史敘事網站。",
+        "highlight": ["以捲動推進的 3D 敘事", "多層動畫整合", "效能和穩定度"],
+        "tags": ["GSAP", "Three.js", "Storytelling"],
+        "detail": {
+          "title": "清法戰爭",
+          "body": [
+            "<strong>清法戰爭</strong>是為國立臺灣歷史博物館製作的歷史敘事網站，以 3D、動態和捲動推進的段落呈現這段歷史。",
+            "整站是一篇較長的數位故事。轉場、多層畫面和 3D 互動會帶著閱讀往下走，並維持連續的節奏。",
+            "我在開發中途加入，負責後半段前端，主要處理效能、動畫穩定性，以及較複雜的互動段落。"
+          ],
+          "credits": [
+            { "label": "工作室", "name": "Block Studio" },
+            { "label": "客戶", "name": "國立臺灣歷史博物館" },
+            { "label": "前端開發與最佳化", "name": "Calvin Huang" },
+            { "label": "前端開發", "name": "Ottis" }
+          ]
+        },
+        "images": [
+          { "desktop": "ching_fa.webp" },
+          { "desktop": "ching_fa_1.jpg" },
+          { "desktop": "ching_fa_2.jpg" },
+          { "desktop": "ching_fa_3.jpg" }
+        ],
+        "alt": "清法戰爭互動敘事網站的畫面",
+        "link": "https://taiwanoverseas.nmth.gov.tw/sino-french-war"
+      },
+      {
+        "title": "生成藝術作品集",
+        "description": "發表於 OpenProcessing 的創意程式實驗。",
+        "highlight": ["以 p5.js 製作的生成畫面", "近 70 件可互動的作品", "3D 和 shader 實驗"],
+        "tags": ["p5.js", "3D Graphics", "Shaders", "Creative Coding"],
+        "detail": {
+          "title": "生成藝術作品集",
+          "body": [
+            "這是持續累積的創作，目前近 <strong>70 件 p5.js 作品</strong>，內容包含生成藝術、互動圖像，以及瀏覽器裡的即時視覺實驗。",
+            "作品使用三角函數、幾何、程序化動態、粒子、3D 和 shader，畫面和互動會持續變化。",
+            "它不是單一專案，而是長期的創意程式練習，用來嘗試數學圖樣、視覺系統、動畫和即時圖像。"
+          ],
+          "credits": [
+            { "label": "創意程式設計", "name": "Calvin Huang" },
+            { "label": "平台", "name": "OpenProcessing" }
+          ]
+        },
+        "images": [
+          { "desktop": "openprocess.webp" },
+          { "desktop": "openprocess_1.jpg" },
+          { "desktop": "openprocess_2.jpg" },
+          { "desktop": "openprocess_3.jpg" },
+          { "desktop": "openprocess_4.jpg" }
+        ],
+        "alt": "生成藝術作品集的畫面",
+        "link": "https://openprocessing.org/user/436847#sketches"
+      },
+      {
+        "title": "遠東新世紀（全球企業官網）",
+        "description": "參與大型多語系企業網站的前端開發。",
+        "highlight": ["超過 90 頁的企業網站", "版型和元件可重複使用", "多語系內容", "無障礙和資安修正"],
+        "tags": ["Enterprise", "Nuxt", "i18n"],
+        "images": [{ "desktop": "fenc.webp" }],
+        "alt": "遠東新世紀全球企業官網的畫面",
+        "link": "https://www.fenc.com/",
+        "detail": {
+          "title": "遠東新世紀",
+          "body": [
+            "<strong>遠東新世紀</strong>是 Block Studio 開發的大型多語系企業網站，內容結構複雜，全站超過 90 頁。",
+            "我負責前端、可重複使用的元件和版型、多語系內容，並維持大量內容頁的一致性。",
+            "專案也包含無障礙、前端效能和資安修正，讓網站之後容易維護。"
+          ],
+          "credits": [
+            { "label": "工作室", "name": "Block Studio" },
+            { "label": "前端開發", "name": "Calvin Huang" }
+          ]
+        }
+      },
+      {
+        "title": "拜拜 1.0",
+        "description": "使用 WordPress 和 Nuxt 的內容網站。",
+        "highlight": ["以 GSAP 製作的 SVG 動畫", "多語系 CMS 串接", "前端維護和優化"],
+        "tags": ["WordPress CMS", "Nuxt", "GSAP"],
+        "detail": {
+          "title": "拜拜 1.0",
+          "body": [
+            "<strong>拜拜 1.0</strong>是 Block Studio 開發的內容網站，以 WordPress 管理內容，Nuxt 做前端，動態使用 GSAP。",
+            "工作包含串接 WordPress 多語系內容、製作 SVG 動畫和轉場，並維持全站的內容更新流程。",
+            "也在既有架構中做優化，讓之後更新時，原本的 CMS 流程可以繼續使用。"
+          ],
+          "credits": [
+            { "label": "工作室", "name": "Block Studio" },
+            { "label": "前端開發", "name": "Calvin Huang" }
+          ]
+        },
+        "images": [{ "desktop": "paipai.webp" }, { "desktop": "paipai_1.jpg" }],
+        "alt": "拜拜 1.0 網站的畫面",
+        "link": "https://paipai.blog/"
+      }
+    ]
+  },
+  "experience": {
+    "title": "工作經歷",
+    "items": [
+      {
+        "title": "前端工程師",
+        "companyName": "Block Studio",
+        "icon": "blockstudio.png",
+        "date": "2025 年 2 月－2026 年 6 月",
+        "points": [
+          "完成 6 個新專案，並維護超過 10 個既有網站和內部系統，範圍包含政府、企業和數位體驗。",
+          "建立可重複使用的前端架構，並以 Nuxt、GSAP、p5.js 和 Three.js 實作複雜互動。",
+          "和設計師、PM 合作，並處理多語系、無障礙、效能和資安。"
+        ]
+      },
+      {
+        "title": "Node.js 工程師",
+        "companyName": "Bat Mobile Inc",
+        "icon": "bat.png",
+        "date": "2021 年 8 月－2025 年 1 月",
+        "points": [
+          "開發並維護大型學生社群平台，服務 Web、iOS 和 Android。",
+          "把一封一封、看不到前文的訊息，改成可以回看整段的群組對話。",
+          "將後端 API 從全端系統拆出、調整資料庫結構，並撰寫約 75% 的技術文件。",
+          "擴充後台的檢舉、封鎖、投票、看板設定、帳號紀錄、通知和排程。"
+        ]
+      },
+      {
+        "title": "店經理",
+        "companyName": "CAMA coffee",
+        "icon": "cama.png",
+        "date": "2017 年 10 月－2020 年 7 月",
+        "points": ["先後管理三間分店，帶領超過 10 人的團隊。"]
+      },
+      {
+        "title": "早期工作經歷",
+        "companyName": "餐飲服務與測量",
+        "icon": "other.png",
+        "date": "2017 年以前",
+        "points": ["累積客服、帶人、店務，以及現場處理問題的經驗。"]
+      }
+    ]
+  },
+  "contact": {
+    "name": "黃昱程 / CALVIN HUANG",
+    "title": "聯絡我",
+    "links": [
+      { "name": "Email", "url": "mailto:calvin.huang.dev@gmail.com", "title": "寄信給我" },
+      { "name": "LinkedIn", "url": "https://www.linkedin.com/in/yu-cheng-huang-870585138/", "title": "前往 LinkedIn" },
+      { "name": "Instagram", "url": "https://www.instagram.com/calvin.huang.dev/", "title": "前往 Instagram" },
+      { "name": "GitHub", "url": "https://github.com/yuchengH1988", "title": "前往 GitHub" },
+      { "name": "OpenProcessing", "url": "https://openprocessing.org/user/436847/#sketches", "title": "前往 OpenProcessing" }
+    ]
+  },
+  "error": {
+    "notFound": "找不到這個頁面。"
+  },
+  "ui": {
+    "designFile": "設計檔案",
+    "descriptionLabel": "說明：",
+    "imageLoadFailed": "圖片載入失敗",
+    "moreProjects": "更多作品",
+    "english": "英文",
+    "traditionalChinese": "繁體中文",
+    "switchLanguage": "切換語言",
+    "closeProjectModal": "關閉專案視窗",
+    "openProjectWebsite": "開啟專案網站",
+    "openProjectImages": "開啟專案圖片",
+    "projectSkills": "專案使用技術",
+    "toggleProjectInfo": "顯示或隱藏專案資訊",
+    "projectDetails": "專案詳細資訊",
+    "companyLogo": "公司標誌"
+  }
+}

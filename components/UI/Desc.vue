@@ -1,7 +1,6 @@
 <script setup>
-import siteContent from '~/locales/site.json'
-
-const uiContent = siteContent.ui
+const { content: siteContent } = useSiteI18n()
+const uiContent = computed(() => siteContent.value.ui)
 </script>
 
 <template>
