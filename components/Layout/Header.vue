@@ -143,7 +143,8 @@ onBeforeUnmount(() => {
       >
         <nav
           v-if="isMenuOpen"
-          class="smd:hidden absolute -right-5 top-1/2 z-[101] flex h-12  -translate-y-1/2 items-center border border-white bg-white px-5 pr-[90px] text-black shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
+          class="smd:hidden absolute -right-5 top-1/2 z-[101] flex h-12 -translate-y-1/2 items-center border border-white bg-white px-5 pr-[72px] text-black shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
+          :class="locale === 'zh-TW' && 'nav-zh'"
         >
           <template v-for="item in navItems" :key="`mobile-${item.target}`">
             <CommonButtonBox
@@ -153,6 +154,12 @@ onBeforeUnmount(() => {
               @click="scrollTo(item.target)"
             />
           </template>
+          <CommonButtonBox
+            :label="locale === 'en' ? '中' : 'EN'"
+            :title="locale === 'en' ? uiContent.traditionalChinese : uiContent.english"
+            class="cursor-pointer px-3 py-2 transition duration-200 hover:text-black/40"
+            @click="toggleLocale"
+          />
         </nav>
       </transition>
       <div class="flex items-center gap-1 md:gap-5" :class="locale === 'zh-TW' && 'nav-zh'">
@@ -171,8 +178,7 @@ onBeforeUnmount(() => {
         </nav>
         <button
           type="button"
-          class="relative z-[102] min-w-10 px-2 py-2 text-center transition duration-200"
-          :class="isMenuOpen ? 'text-black hover:text-black/40' : 'text-white hover:text-white/40'"
+          class="relative z-[102] hidden min-w-10 px-2 py-2 text-center text-white transition duration-200 hover:text-white/40 md:block"
           :aria-label="`${uiContent.switchLanguage}: ${locale === 'en' ? uiContent.traditionalChinese : uiContent.english}`"
           :title="locale === 'en' ? uiContent.traditionalChinese : uiContent.english"
           @click="toggleLocale"
