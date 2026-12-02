@@ -1,7 +1,7 @@
 {
   "private": true,
   "engines": {
-    "node": ">=18.20.1"
+    "node": ">=26.13.1"
   },
   "scripts": {
     "build": "nuxt build --dotenv .env.production",
@@ -46,7 +46,7 @@
     "@nuxtjs/tailwindcss": "^6.4.1",
     "@pinia/nuxt": "^0.5.1",
     "@studio-freight/lenis": "^1.0.36",
-    "@types/node": "^18.14.0",
+    "@types/node": "^26.0.0",
     "@vueuse/core": "^10.2.1",
     "@vueuse/nuxt": "^10.2.1",
     "autoprefixer": "^10.4.13",
@@ -63,5 +63,6 @@
   },
   "overrides": {
     "vue": "latest"
-  }
+  },
+  "packageManager": "yarn@4.9.1+sha224.4285002185abb91fe2b781f27fd1e078086c37a7b095f6ea4ee25971"
 }
